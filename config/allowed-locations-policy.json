@@ -1,0 +1,20 @@
+{
+  "recordType": "Sanitized documentation record; not an ARM deployment template",
+  "assignmentDisplayName": "Allow-East-US-Only",
+  "policyDefinitionDisplayName": "Allowed locations",
+  "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c",
+  "definitionVersionSelection": "1.*.*",
+  "observedDefinitionVersionInDenialEvent": "1.1.0",
+  "scopeType": "resourceGroup",
+  "scopeExample": "rg-lab05-governance-demo",
+  "parameters": {"listOfAllowedLocations": {"value": ["eastus"]}},
+  "observedEffect": "Deny",
+  "enforcementMode": "Default",
+  "exclusions": [],
+  "resourceSelectors": [],
+  "overrides": [],
+  "managedIdentity": false,
+  "remediationTask": false,
+  "nonComplianceMessage": "Resources must be deployed in the approved East US region in accordance with organizational governance requirements.",
+  "scopeNote": "Applies to relevant resources within the dedicated lab resource group; built-in exceptions apply. Not the separate Allowed locations for resource groups definition."
+}

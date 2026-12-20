@@ -1,0 +1,18 @@
+{
+  "recordType": "Sanitized documentation record; not an ARM deployment template",
+  "assignmentDisplayName": "Require a tag on resources",
+  "policyDefinitionDisplayName": "Require a tag on resources",
+  "definitionVersionSelection": "1.*.*",
+  "scopeType": "resourceGroup",
+  "scopeExample": "rg-lab05-governance-demo",
+  "parameters": {"tagName": {"value": "CostCenter"}},
+  "observedEffect": "Deny",
+  "enforcementMode": "Default",
+  "exclusions": [],
+  "managedIdentity": false,
+  "remediationTask": false,
+  "nonComplianceMessage": "All applicable resources must contain a CostCenter tag for financial accountability.",
+  "exampleTagValue": "IT-001",
+  "valueEnforced": false,
+  "existingResourceRemediation": "Manual tag addition"
+}

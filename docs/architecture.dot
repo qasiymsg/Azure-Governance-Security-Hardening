@@ -1,0 +1,27 @@
+digraph Governance {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.65, fontname="Arial", label="Azure governance and security hardening | Lab 05", labelloc=t, fontsize=22, compound=true, splines=polyline];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, margin="0.21,0.14", color="#2563a6", fillcolor="#eaf4ff"];
+  edge [fontname="Arial", fontsize=10, color="#536878", arrowsize=0.72];
+  request [label="Azure portal\nResource management requests", fillcolor="#f1eafa", color="#7542b9"];
+  policy [label="Azure Policy | Deny\nAllowed locations: East US\nRequired tag: CostCenter", fillcolor="#e8f2fe", color="#2563a6"];
+  denied [label="Denied request tests\nVNet in West US 2\nNSG without CostCenter", fillcolor="#fde8e7", color="#b91c1c"];
+  log [label="Azure Activity Log\nRegional denial investigated in JSON", fillcolor="#f4f6f8", color="#5b6876"];
+  subgraph cluster_rg {
+    label="Dedicated lab resource group | East US"; labelloc=b; fontsize=16; fontname="Arial"; style="rounded,filled"; color="#4784bd"; fillcolor="#f8fbff"; margin=17;
+    scope [label="Applicable resource deployments\nPolicy assignment scope", fillcolor="#e8f2fe"];
+    vnet [label="Virtual network\nvnet-policy-test-allowed\n10.0.0.0/16\nDefault subnet: 10.0.0.0/24\nCostCenter: IT-001 (remediated)"];
+    nsg [label="Network security group\nnsg-tag-test-allowed\nCostCenter: IT-001\nDelete lock: protect-nsg-delete\nStandalone; no associations", fillcolor="#fff2d9", color="#b7791f"];
+    storage [label="Hardened storage account\nStandard GPv2 | LRS\nPublic access / Shared Key: Off\nTLS 1.2 | Double encryption\nSoft delete 7 days | Versioning", fillcolor="#e8f7ed", color="#25834a"];
+    {rank=same; vnet; nsg; storage;}
+    scope -> vnet; scope -> nsg; scope -> storage;
+    vnet -> nsg [style=invis]; nsg -> storage [style=invis];
+    compliance [label="Compliance checkpoint\nBoth lab policies: 2/2 compliant\nStorage not yet shown in evaluation", fillcolor="#e8f7ed", color="#25834a"];
+    vnet -> compliance [style=dashed, label="evaluated"];
+    nsg -> compliance [style=dashed];
+  }
+  request -> policy [label="evaluate"];
+  policy -> denied [label="reject non-compliant", color="#b91c1c"];
+  policy -> scope [label="passes policy checks", color="#25834a"];
+  denied -> log [style=dashed, label="denial evidence"];
+
+}

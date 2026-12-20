@@ -1,0 +1,13 @@
+{
+  "recordType": "Sanitized documentation record; not an ARM deployment template",
+  "name": "protect-nsg-delete",
+  "portalLockType": "Delete",
+  "managementLockLevel": "CanNotDelete",
+  "scopeType": "resource",
+  "resourceType": "Microsoft.Network/networkSecurityGroups",
+  "resourceName": "nsg-tag-test-allowed",
+  "scopeExample": "rg-lab05-governance-demo",
+  "notesSummary": "Protect network security infrastructure against accidental deletion while permitting authorized configuration changes.",
+  "testResult": "Deletion denied by locked scope",
+  "cleanupStatus": "Not yet evidenced"
+}

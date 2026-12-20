@@ -1,0 +1,52 @@
+{
+  "recordType": "Sanitized configuration record; not an ARM deployment template",
+  "nameExample": "stlab05govdemo",
+  "location": "eastus",
+  "kind": "StorageV2",
+  "sku": "Standard_LRS",
+  "primaryService": "Azure Blob Storage or Azure Data Lake Storage",
+  "accessTier": "Hot",
+  "hierarchicalNamespace": false,
+  "nfsV3": false,
+  "sftp": false,
+  "allowCrossTenantReplication": false,
+  "networking": {
+    "publicNetworkAccess": "Disabled",
+    "privateEndpointsCreated": 0,
+    "routingPreference": "Microsoft network routing"
+  },
+  "security": {
+    "secureTransferRequired": true,
+    "allowBlobAnonymousAccess": false,
+    "allowSharedKeyAccess": false,
+    "defaultToMicrosoftEntraAuthorizationInPortal": true,
+    "minimumTlsVersion": "TLS1_2",
+    "permittedCopySourceScopePreview": "Storage accounts in the same Microsoft Entra tenant",
+    "requireEncryptionInTransitForSMB": true,
+    "managedIdentityForSMB": false,
+    "defenderForStorageSelectedAtCreation": false,
+    "effectiveDefenderCoverageVerified": false
+  },
+  "encryption": {
+    "keySource": "Microsoft-managed keys",
+    "customerManagedKeySupport": "Blobs and files only",
+    "customerManagedKeysInUse": false,
+    "infrastructureEncryption": true
+  },
+  "dataProtection": {
+    "blobSoftDelete": {"enabled": true, "retentionDays": 7},
+    "containerSoftDelete": {"enabled": true, "retentionDays": 7},
+    "classicFileShareSoftDelete": {"enabled": true, "retentionDays": 7, "evidence": "Creation review"},
+    "blobVersioning": {"enabled": true, "retention": "Keep all versions"},
+    "pointInTimeRestore": false,
+    "blobChangeFeed": false,
+    "versionLevelImmutabilitySupport": false
+  },
+  "tags": {
+    "CostCenter": "IT-001",
+    "Project": "Azure-Lab-05",
+    "Environment": "Lab",
+    "Department": "Cloud-Operations"
+  },
+  "validation": "Deployment and post-deployment settings verified; no workload connectivity, data recovery, or data-plane access tests performed."
+}

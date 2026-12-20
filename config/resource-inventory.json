@@ -1,0 +1,48 @@
+{
+  "source": "Sanitized inventory reconstructed from screenshot evidence; public-safe example names replace personally identifying resource names",
+  "statusAtCapture": "Three top-level resources deployed in East US; actual cleanup not evidenced",
+  "resourceGroup": {
+    "nameExample": "rg-lab05-governance-demo",
+    "location": "eastus",
+    "tags": {
+      "Project": "Azure-Lab-05",
+      "Environment": "Lab",
+      "Workload": "Governance-Security",
+      "ManagedBy": "IT",
+      "owner": "REDACTED",
+      "Department": "Cloud-Operations",
+      "CostCenter": "IT-001"
+    }
+  },
+  "resources": [
+    {
+      "name": "vnet-policy-test-allowed",
+      "type": "Microsoft.Network/virtualNetworks",
+      "location": "eastus",
+      "addressSpace": ["10.0.0.0/16"],
+      "subnets": [{"name": "default", "addressPrefix": "10.0.0.0/24", "privateSubnet": true}],
+      "tags": {"CostCenter": "IT-001"}
+    },
+    {
+      "name": "nsg-tag-test-allowed",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "location": "eastus",
+      "customSecurityRules": 0,
+      "associatedSubnets": 0,
+      "associatedNetworkInterfaces": 0,
+      "tags": {"CostCenter": "IT-001"},
+      "resourceLock": "protect-nsg-delete"
+    },
+    {
+      "nameExample": "stlab05govdemo",
+      "type": "Microsoft.Storage/storageAccounts",
+      "location": "eastus",
+      "configurationRecord": "storage-security-configuration.json"
+    }
+  ],
+  "policyComplianceCheckpoint": {
+    "allowedLocations": {"compliant": 2, "evaluated": 2},
+    "requiredTag": {"compliant": 2, "evaluated": 2},
+    "note": "New storage account was not shown in captured compliance checkpoint"
+  }
+}
